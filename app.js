@@ -108,9 +108,9 @@
          desc:"The finishing touches for match day — caps, sports socks and everyday accessories for players and teams. Ask what's in stock when you enquire."}
       ];
       PRODUCTS.push(
-        {"id":"basketball-kits","name":"Basketball Kits","cats":["teamwear"],"img":"assets/products/basketball-kits.svg","alt":"Basketball Kits illustrative concept","cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true},
-        {"id":"baseball-kits","name":"Baseball Kits","cats":["teamwear"],"img":"assets/products/baseball-kits.svg","alt":"Baseball Kits illustrative concept","cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true},
-        {"id":"badminton-kits","name":"Badminton Kits","cats":["badminton"],"img":"assets/products/badminton-kits.svg","alt":"Badminton Kits illustrative concept","cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true}
+        {"id":"basketball-kits","name":"Basketball Kits","cats":["teamwear"],"img":"assets/products/basketball-kits.jpg","alt":"Basketball players in matching blue jerseys","referencePhoto":true,"cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true},
+        {"id":"baseball-kits","name":"Baseball Kits","cats":["teamwear"],"img":"assets/products/baseball-kits.jpg","alt":"Two baseball players in teal jerseys and white trousers walking onto a field","referencePhoto":true,"cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true},
+        {"id":"badminton-kits","name":"Badminton Kits","cats":["badminton"],"img":"assets/products/badminton-kits.jpg","alt":"Badminton player in a black jersey and shorts on an indoor court","referencePhoto":true,"cap":"Specifications and availability on request.","desc":"Request a quote to confirm materials, colours and availability.","sizes":["S","M","L","XL","XXL"],"custom":true}
       );
  PRODUCTS.forEach(function(p){if(p.cats.includes('teamwear') || p.custom && /shirt|jersey|kit|tracksuit|jacket|coat|sportswear/i.test(p.name)){if(!/cap|sock/i.test(p.name)){p.cap='Made to order with your own print artwork.';p.desc='Choose this garment type and provide your own artwork, colours and specifications. No fixed AR Sports print is supplied. Final design, sizes and quotation require confirmation.';}}});
  var CATS = [
@@ -196,10 +196,12 @@
         }
         gridEl.innerHTML = list.map(function(p, i){
           return '<article class="card rv in" style="--d:'+(i%4*0.06)+'s">' +
-            '<div class="media"><img class="card-image" src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy" decoding="async" />' +
+            '<div class="media"><img class="card-image'+(p.referencePhoto ? ' kit-reference-image' : '')+'" src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy" decoding="async" />' +
             '<span class="cat-tag">'+esc(CAT_LABEL[p.cats[0]])+'</span>' +
             '<button type="button" class="wish'+(wishlist[p.id]?" active":"")+'" data-wish="'+p.id+'" aria-label="'+(wishlist[p.id]?"Remove ":"Add ")+esc(p.name)+' '+(wishlist[p.id]?"from":"to")+' wishlist" aria-pressed="'+(!!wishlist[p.id])+'">'+heartSVG(!!wishlist[p.id])+'</button></div>' +
-            '<div class="body"><h3>'+esc(p.name)+'</h3><p class="cap">'+esc(p.cap)+'</p>' +
+            '<div class="body"><h3>'+esc(p.name)+'</h3>' +
+            (p.referencePhoto ? '<small class="reference-photo-note">Reference photo</small>' : '') +
+            '<p class="cap">'+esc(p.cap)+'</p>' +
             '<div class="price">Price: <em>On Request</em></div>' +
             '<div class="actions"><button type="button" class="btn small details" data-details="'+p.id+'">View Details</button>' +
             '<button type="button" class="add" data-add="'+p.id+'" aria-label="Add '+esc(p.name)+' to bag"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8A1.8 1.8 0 0 1 6.2 20.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></button></div>' +
@@ -351,6 +353,7 @@
           '<div class="media"><img src="'+p.img+'" alt="'+esc(p.alt)+'" /></div>' +
           '<div class="info"><span class="cat">'+esc(p.cats.map(function(c){return CAT_LABEL[c];}).join(" • "))+'</span>' +
           '<h3>'+esc(p.name)+'</h3>' +
+          (p.referencePhoto ? '<small class="reference-photo-note">Reference photo</small>' : '') +
           '<div class="price">Price: <em>On Request</em></div>' +
           '<p class="desc">'+esc(p.desc)+'</p>' + sizeHTML +
           '<div class="opt-label">Quantity</div><span class="qty-ctrl"><button type="button" id="modalQtyMinus" aria-label="Decrease quantity">−</button><span id="modalQtyVal">1</span><button type="button" id="modalQtyPlus" aria-label="Increase quantity">+</button></span>' +
@@ -362,7 +365,7 @@
           (p.custom ? '<li>'+check+'<span>Custom logo, name and number printing available</span></li>' : '<li>'+check+'<span>Wholesale and individual orders welcome</span></li>') +
           '<li>'+check+'<span>Enquire on WhatsApp for price and availability</span></li></ul>' +
           '<div class="cta-row"><button type="button" class="btn" id="modalAdd">Add to Bag</button>' +
-          '<button type="button" class="btn wa" id="modalEnquire">Enquire on WhatsApp</button></div>' +
+          '<button type="button" class="btn wa" id="modalEnquire"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#whatsapp"></use></svg>Enquire on WhatsApp</button></div>' +
           '</div>';
         modal.classList.add("open");
         document.body.style.overflow = "hidden";

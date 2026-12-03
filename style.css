@@ -426,3 +426,7 @@ section[id],#quality{scroll-margin-top:155px}
 .owner { display: flex; align-items: center; gap: 12px; }
 .owner-logo { width: 44px; height: 44px; flex: none; object-fit: contain; }
 img.card-image.image-fallback { object-fit: contain; padding: 12px; background: var(--grey); }
+.social-icon{display:inline-block;width:18px;height:18px;flex:none}
+.follow-links .social-icon{margin-inline-end:4px}
+.card .media .kit-reference-image{object-fit:cover;object-position:35% center}
+.reference-photo-note{display:block;color:var(--muted);font-size:13px;line-height:1.4}
