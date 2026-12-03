@@ -240,7 +240,6 @@
       .step .num{font-family:var(--font-display);font-size:56px;font-weight:700;color:var(--red);line-height:1}
       .step h3{color:#fff;font-size:24px;margin:10px 0 6px}
       .step p{margin:0;color:#c9c9c9;font-size:14.5px}
-      .faq-list{max-width:860px}
       details.faq{border:1px solid var(--line);background:#fff;margin-bottom:10px}
       details.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;min-height:56px;font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--black);cursor:pointer}
       details.faq summary::-webkit-details-marker{display:none}
@@ -284,6 +283,7 @@
       footer ul a,footer ul button{display:inline-flex;align-items:center;min-height:36px;color:#c9c9c9;text-decoration:none;background:none;border:0;padding:0;font-size:14.5px;text-align:left}
       footer ul a:hover,footer ul button:hover{color:var(--red)}
       .foot-social{display:flex;gap:8px;margin-top:16px}
+    .follow-links svg{vertical-align:middle}
       .foot-social a{width:44px;height:44px;border:1px solid #3a3a3a;display:flex;align-items:center;justify-content:center;color:#fff}
       .foot-social a:hover{background:var(--red);border-color:var(--red)}
       .foot-bottom{border-top:1px solid #2b2b2b;padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#9a9a9a}
@@ -412,14 +412,14 @@
         .rv{transform:none}
         .marquee .track{animation:none}
       }
-    .hero .bg video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero{min-height:100svh}.hero .shade{background:linear-gradient(90deg,rgba(3,12,29,.88),rgba(3,12,29,.35))}.catalog-tools{display:flex;gap:12px;flex-wrap:wrap;width:100%}.catalog-tools input,.catalog-tools select,.design-layout input,.design-layout select,.team-form input,.team-form select,.team-form textarea{padding:12px;border:1px solid #b8c5d5;border-radius:6px;background:white;color:#14243a;max-width:100%;width:100%}.design-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}.design-layout canvas{width:100%;height:auto;border-radius:12px}.design-layout form,.team-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.design-layout label,.team-form label{display:grid;gap:5px;font-weight:600}.design-actions,#playerRows,.team-form>button{grid-column:1/-1}.design-actions{display:flex;flex-wrap:wrap;gap:8px}.player-row,.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.player-row{margin-bottom:12px}.process-grid article{padding:20px;background:#fff;border:1px solid #dce3ed;border-radius:8px}.send-wa{margin:10px 0}.card .media img{object-fit:contain;background:#eef2f6}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #12284b20}.team-form input[type=checkbox]{width:auto}.team-form label:has(input[type=checkbox]){display:flex;align-items:center}@media(max-width:760px){.design-layout{grid-template-columns:1fr}.player-row,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:85svh}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .hero .bg video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.hero{min-height:100svh}.hero .shade{background:linear-gradient(90deg,rgba(3,12,29,.88),rgba(3,12,29,.35))}.catalog-tools{display:flex;gap:12px;flex-wrap:wrap;width:100%}.catalog-tools input,.catalog-tools select,.design-layout input,.design-layout select{padding:12px;border:1px solid #b8c5d5;border-radius:6px;background:white;color:#14243a;max-width:100%;width:100%}.design-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}.design-layout canvas{width:100%;height:auto;border-radius:12px}.design-layout form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.design-layout label{display:grid;gap:5px;font-weight:600}.design-actions{grid-column:1/-1}.design-actions{display:flex;flex-wrap:wrap;gap:8px}.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.process-grid article{padding:20px;background:#fff;border:1px solid #dce3ed;border-radius:8px}.send-wa{margin:10px 0}.card .media img{object-fit:contain;background:#eef2f6}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #12284b20}@media(max-width:760px){.design-layout{grid-template-columns:1fr}.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:85svh}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .logo img{width:76px;height:70px;object-fit:contain;background:white;border-radius:5px;padding:3px}footer .logo img{width:100px;height:92px}@media(max-width:600px){.logo img{width:55px;height:51px}}
 /* Persistent section navigation, separate from the logo and shopping tools. */
 header.site nav.main{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:0 auto;padding:0 12px;border-top:1px solid var(--line);max-width:100%;background:#fff}
 header.site nav.main .item>a{font-size:14px;min-height:38px;padding:7px 9px;color:#08264d}
 header.site .hamburger{display:inline-flex}
-section[id],#quality,#testimonials{scroll-margin-top:155px}
-@media(max-width:900px){header.site nav.main{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:0 8px}header.site nav.main .item{flex:none}header.site nav.main .item>a{font-size:13px;min-height:42px}section[id],#quality,#testimonials{scroll-margin-top:130px}}
+section[id],#quality{scroll-margin-top:155px}
+@media(max-width:900px){header.site nav.main{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:0 8px}header.site nav.main .item{flex:none}header.site nav.main .item>a{font-size:13px;min-height:42px}section[id],#quality{scroll-margin-top:130px}}
 
 .card-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--grey); margin-bottom: 16px; }
 .contact-card .card-photo { aspect-ratio: 3 / 1; }
