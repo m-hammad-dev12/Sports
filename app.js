@@ -219,7 +219,7 @@
       });
       document.addEventListener("click", function(e){
         var cf = e.target.closest("[data-nav-filter]");
-        if (cf){ setFilter(cf.dataset.navFilter, true); closeNav(); return; }
+        if (cf){ closeNav(); setFilter(cf.dataset.navFilter, true); return; }
         var cc = e.target.closest("[data-cat]");
         if (cc){ setFilter(cc.dataset.cat, true); return; }
         var col = e.target.closest("[data-colfilter]");
@@ -442,10 +442,38 @@
       });
 
       /* ---------------- nav drawer & search ---------------- */
-      var drawerNav = $("#drawerNav");
-      function closeNav(){ drawerNav.classList.remove("open"); drawerNav.setAttribute("aria-hidden","true"); }
-      $("#menuToggle").addEventListener("click", function(){ drawerNav.classList.add("open"); drawerNav.setAttribute("aria-hidden","false"); });
-      $$("[data-close-nav]").forEach(function(el){ el.addEventListener("click", closeNav); });
+      var drawerNav = $("#drawerNav"), menuToggle = $("#menuToggle");
+      var menuPanel = $(".panel", drawerNav), menuClose = $(".panel-head button", drawerNav);
+      function closeNav(){
+        if (!drawerNav.classList.contains("open")) return;
+        menuToggle.focus({preventScroll:true});
+        drawerNav.classList.remove("open");
+        drawerNav.setAttribute("aria-hidden","true");
+        menuToggle.setAttribute("aria-expanded","false");
+        document.body.classList.remove("nav-open");
+      }
+      menuToggle.addEventListener("click", function(){
+        drawerNav.classList.add("open");
+        drawerNav.setAttribute("aria-hidden","false");
+        menuToggle.setAttribute("aria-expanded","true");
+        document.body.classList.add("nav-open");
+        menuClose.focus();
+      });
+      $$("[data-close-nav]", drawerNav).forEach(function(el){ el.addEventListener("click", closeNav); });
+      menuPanel.addEventListener("keydown", function(event){
+        if (event.key !== "Tab") return;
+        var lastLink = $(".socials a:last-child", menuPanel);
+        if (event.shiftKey && document.activeElement === menuClose){
+          event.preventDefault();
+          lastLink.focus();
+        } else if (!event.shiftKey && document.activeElement === lastLink){
+          event.preventDefault();
+          menuClose.focus();
+        }
+      });
+      matchMedia("(min-width: 901px)").addEventListener("change", function(event){
+        if (event.matches) closeNav();
+      });
 
       var searchPanel = $("#searchPanel"), searchInput = $("#searchInput"), searchResults = $("#searchResults");
       $("#searchToggle").addEventListener("click", function(){

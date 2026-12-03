@@ -46,7 +46,7 @@
 <a aria-label="Contact AR Sports — WhatsApp enquiry" class="icon-btn" href="#contact" style="text-decoration:none"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#whatsapp"></use></svg></a>
 <button aria-label="Open wishlist" class="icon-btn" id="wishToggle"><svg fill="none" height="21" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="21"><path d="M12 20.7C6.4 17 3 13.6 3 9.7 3 7 5 5 7.5 5c1.7 0 3.4.9 4.5 2.4C13.1 5.9 14.8 5 16.5 5 19 5 21 7 21 9.7c0 3.9-3.4 7.3-9 11z"></path></svg><span class="badge" hidden="" id="wishBadge">0</span></button>
 <button aria-label="Open shopping bag" class="icon-btn" id="bagToggle"><svg fill="none" height="21" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="21"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8A1.8 1.8 0 0 1 6.2 20.2L5 8z"></path><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"></path></svg><span class="badge" hidden="" id="bagBadge">0</span></button>
-<button aria-label="Open menu" class="icon-btn hamburger" id="menuToggle"><svg fill="none" height="23" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="23"><path d="M3 6h18M3 12h18M3 18h12"></path></svg></button>
+<button aria-label="Open menu" class="icon-btn hamburger" id="menuToggle" type="button" aria-controls="drawerNav" aria-expanded="false"><svg fill="none" height="23" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="23"><path d="M3 6h18M3 12h18M3 18h12"></path></svg></button>
 </div>
 </div><nav aria-label="Main navigation" class="main"><div class="item"><a href="#home">Home</a></div><div class="item"><a href="#categories">Categories</a></div><div class="item"><a href="#collections">Featured</a></div><div class="item"><a href="#shop">Shop All</a></div><div class="item"><a href="#customize">Custom Kits</a></div><div class="item"><a href="#manufacturing">Manufacturing</a></div><div class="item"><a href="#quality">Quality</a></div><div class="item"><a href="#about">About</a></div><div class="item"><a href="#why">Why Us</a></div><div class="item"><a href="#how">How It Works</a></div><div class="item"><a href="#contact">Contact</a></div></nav>
 <div class="search-panel" id="searchPanel">
@@ -62,12 +62,16 @@
 <!-- mobile drawer -->
 <div aria-hidden="true" class="drawer-nav" id="drawerNav">
 <div class="scrim" data-close-nav=""></div>
-<div aria-label="Menu" class="panel" role="dialog">
+<div aria-label="Site menu" aria-modal="true" class="panel" role="dialog">
 <div class="panel-head">
 <span class="logo"><img alt="AR Sports Islamabad original logo" height="700" src="assets/ar-logo.webp" width="765"/></span>
 <button aria-label="Close menu" class="icon-btn" data-close-nav=""><svg fill="none" height="22" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="22"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
 </div>
-<nav aria-label="Mobile navigation"><a data-close-nav="" href="#home">Home</a><a data-close-nav="" href="#categories">Categories</a><a data-close-nav="" href="#collections">Featured</a><a data-close-nav="" href="#shop">Shop All</a><a data-close-nav="" href="#customize">Custom Kits</a><a data-close-nav="" href="#manufacturing">Manufacturing</a><a data-close-nav="" href="#quality">Quality</a><a data-close-nav="" href="#about">About</a><a data-close-nav="" href="#why">Why Us</a><a data-close-nav="" href="#how">How It Works</a><a data-close-nav="" href="#contact">Contact</a><button data-nav-filter="sportswear" type="button">Men</button><button data-nav-filter="sportswear" type="button">Women</button><button data-nav-filter="teamwear" type="button">Teamwear</button><button data-nav-filter="cricket" type="button">Cricket</button><button data-nav-filter="football" type="button">Football</button><button data-nav-filter="volleyball" type="button">Volleyball</button><button data-nav-filter="badminton" type="button">Badminton</button><button data-nav-filter="accessories" type="button">Accessories</button></nav>
+<nav aria-label="Mobile navigation"><a data-close-nav="" href="#home">Home</a><a data-close-nav="" href="#categories">Categories</a><a data-close-nav="" href="#collections">Featured</a><a data-close-nav="" href="#shop">Shop All</a><a data-close-nav="" href="#customize">Custom Kits</a><a data-close-nav="" href="#manufacturing">Manufacturing</a><a data-close-nav="" href="#quality">Quality</a><a data-close-nav="" href="#about">About</a><a data-close-nav="" href="#why">Why Us</a><a data-close-nav="" href="#how">How It Works</a><a data-close-nav="" href="#contact">Contact</a></nav>
+<details class="mobile-sports">
+<summary>Shop by sport</summary>
+<div class="mobile-sport-links"><button data-nav-filter="sportswear" type="button">Sportswear</button><button data-nav-filter="teamwear" type="button">Teamwear</button><button data-nav-filter="cricket" type="button">Cricket</button><button data-nav-filter="football" type="button">Football</button><button data-nav-filter="volleyball" type="button">Volleyball</button><button data-nav-filter="badminton" type="button">Badminton</button><button data-nav-filter="accessories" type="button">Accessories</button></div>
+</details>
 <div class="panel-foot">
 <b style="font-family:var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--black)">Follow AR Sports</b>
 <div class="socials">
@@ -83,22 +87,18 @@
 <main>
 <!-- ======================= HERO ======================= -->
 <section class="hero" id="home">
-<div class="bg"><video autoplay="" id="heroVideo" loop="" muted="" playsinline="" poster="assets/hero-poster.jpg" preload="metadata" src="public/videos/ar-sports-hero.mp4"></video></div>
+<div class="bg">
+<video aria-hidden="true" autoplay id="heroVideo" loop muted playsinline poster="assets/hero-poster.jpg" preload="metadata" src="public/videos/ar-sports-hero.mp4"></video>
+</div>
 <div class="shade"></div>
 <div class="wrap">
-<span class="kicker rv in">AR Sports Islamabad</span>
-<h1>Your Design. Your Shirt.</h1><p>Your artwork, your colours, your approval. No fixed AR Sports print designs.</p>
-<p>Custom sports shirts and teamwear manufactured to your own artwork, colours and specifications.</p>
-<div class="ctas">
+<h1>Your Design. Your Shirt.</h1>
+<p>Custom sports kits and teamwear made with your colours and artwork.</p>
 <a class="btn light" href="#shop">Explore Collection</a>
-<a class="btn red" href="#customize">Customize Your Kit</a>
-<button class="btn light" id="videoToggle" type="button">Pause video</button></div>
-<div class="meta">
-<span><svg fill="none" height="17" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg> Custom team kits</span>
-<span><svg fill="none" height="17" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg> Wholesale &amp; individual orders</span>
-<span><svg fill="none" height="17" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="17"><path d="M4 12.5 9.5 18 20 6.5"></path></svg> Islamabad / Rawalpindi</span>
 </div>
-</div>
+<button class="hero-video-control" id="videoToggle" type="button" aria-controls="heroVideo" aria-label="Play background video">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path class="play-icon" d="M8 5v14l11-7z"/><path class="pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+</button>
 </section>
 <div aria-hidden="true" class="marquee">
 <div class="track" id="marqueeTrack"></div>
@@ -344,12 +344,12 @@
 <a class="btn small" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.5738546,73.1052338" rel="noopener" target="_blank">Get Directions</a>
 <a class="btn outline small" href="https://www.google.com/maps/search/?api=1&amp;query=33.5738546,73.1052338" rel="noopener" target="_blank">Open in Maps</a>
 </div>
-<div class="social-row">
-<a href="https://www.instagram.com/arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#instagram"></use></svg> Instagram <small>@arsportsislamabad1</small></a>
-<a href="https://www.tiktok.com/@arsportsislamabad" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#tiktok"></use></svg> TikTok <small>@arsportsislamabad</small></a>
-<a href="https://www.threads.net/@arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#threads"></use></svg> Threads <small>@arsportsislamabad1</small></a>
-<a href="https://x.com/arsportsis" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#twitter-x"></use></svg> X <small>@arsportsis</small></a>
-<a href="https://www.facebook.com/Adnansports1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#facebook"></use></svg> Facebook <small>@Adnansports1</small></a>
+<div class="social-row" aria-label="AR Sports social media">
+<a href="https://www.instagram.com/arsportsislamabad1" rel="noopener" target="_blank" aria-label="AR Sports on Instagram"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#instagram"></use></svg></a>
+<a href="https://www.tiktok.com/@arsportsislamabad" rel="noopener" target="_blank" aria-label="AR Sports on TikTok"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#tiktok"></use></svg></a>
+<a href="https://www.threads.net/@arsportsislamabad1" rel="noopener" target="_blank" aria-label="AR Sports on Threads"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#threads"></use></svg></a>
+<a href="https://x.com/arsportsis" rel="noopener" target="_blank" aria-label="AR Sports on X"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#twitter-x"></use></svg></a>
+<a href="https://www.facebook.com/Adnansports1" rel="noopener" target="_blank" aria-label="AR Sports on Facebook"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#facebook"></use></svg></a>
 </div>
 </div>
 <div class="map-box rv" style="--d:.1s">
@@ -404,13 +404,6 @@
 <div>
 <a aria-label="AR Sports Islamabad — back to top" class="logo" href="#home"><img alt="AR Sports Islamabad original logo" height="700" src="assets/ar-logo.webp" width="765"/></a>
 <p style="margin-top:16px">Sportswear manufacturing, custom sports kits and sports equipment from Islamabad / Rawalpindi — built for clubs, schools, academies and individual players.</p>
-<div class="foot-social">
-<a aria-label="Instagram" href="https://www.instagram.com/arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#instagram"></use></svg></a>
-<a aria-label="TikTok" href="https://www.tiktok.com/@arsportsislamabad" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#tiktok"></use></svg></a>
-<a aria-label="Threads" href="https://www.threads.net/@arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#threads"></use></svg></a>
-<a aria-label="X" href="https://x.com/arsportsis" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#twitter-x"></use></svg></a>
-<a href="https://www.facebook.com/Adnansports1" rel="noopener" target="_blank" aria-label="AR Sports on Facebook"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#facebook"></use></svg></a>
-</div>
 </div>
 <div>
 <h4>Shop</h4>
@@ -435,11 +428,11 @@
 <div>
 <h4>Follow Us</h4>
 <ul class="follow-links">
-<li><a href="https://www.instagram.com/arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#instagram"></use></svg> Instagram — @arsportsislamabad1</a></li>
-<li><a href="https://www.tiktok.com/@arsportsislamabad" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#tiktok"></use></svg> TikTok — @arsportsislamabad</a></li>
-<li><a href="https://www.threads.net/@arsportsislamabad1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#threads"></use></svg> Threads — @arsportsislamabad1</a></li>
-<li><a href="https://x.com/arsportsis" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#twitter-x"></use></svg> X — @arsportsis</a></li>
-<li><a href="https://www.facebook.com/Adnansports1" rel="noopener" target="_blank"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#facebook"></use></svg> Facebook &mdash; @Adnansports1</a></li>
+<li><a href="https://www.instagram.com/arsportsislamabad1" rel="noopener" target="_blank" aria-label="AR Sports on Instagram"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#instagram"></use></svg></a></li>
+<li><a href="https://www.tiktok.com/@arsportsislamabad" rel="noopener" target="_blank" aria-label="AR Sports on TikTok"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#tiktok"></use></svg></a></li>
+<li><a href="https://www.threads.net/@arsportsislamabad1" rel="noopener" target="_blank" aria-label="AR Sports on Threads"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#threads"></use></svg></a></li>
+<li><a href="https://x.com/arsportsis" rel="noopener" target="_blank" aria-label="AR Sports on X"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#twitter-x"></use></svg></a></li>
+<li><a href="https://www.facebook.com/Adnansports1" rel="noopener" target="_blank" aria-label="AR Sports on Facebook"><svg class="social-icon" aria-hidden="true" focusable="false" width="18" height="18" fill="currentColor"><use href="assets/social-icons.svg#facebook"></use></svg></a></li>
 </ul>
 </div>
 </div>
