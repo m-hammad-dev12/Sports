@@ -410,7 +410,7 @@
         .rv{transform:none}
         .marquee .track{animation:none}
       }
-    .catalog-tools{display:flex;gap:12px;flex-wrap:wrap;width:100%}.catalog-tools input,.catalog-tools select{padding:12px;border:1px solid #b8c5d5;border-radius:6px;background:white;color:#14243a;max-width:100%;width:100%}.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.process-grid article{padding:20px;background:#fff;border:1px solid #dce3ed;border-radius:8px}.send-wa{margin:10px 0}.card .media img{object-fit:contain;background:#eef2f6}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #12284b20}@media(max-width:760px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .catalog-tools{display:flex;gap:12px;flex-wrap:wrap;width:100%}.catalog-tools input,.catalog-tools select{padding:12px;border:1px solid #b8c5d5;border-radius:6px;background:white;color:#14243a;max-width:100%;width:100%}.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.process-grid article{padding:20px;background:#fff;border:1px solid #dce3ed}.send-wa{margin:10px 0}.card .media img{object-fit:contain;background:#eef2f6}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 32px #12284b20}@media(max-width:760px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .logo img{width:76px;height:70px;object-fit:contain;background:white;border-radius:5px;padding:3px}footer .logo img{width:100px;height:92px}
 /* Persistent section navigation, separate from the logo and shopping tools. */
 header.site nav.main{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:0 auto;padding:0 12px;border-top:1px solid var(--line);max-width:100%;background:#fff}
@@ -497,4 +497,22 @@ img.card-image.image-fallback { object-fit: contain; padding: 12px; background: 
   .navbar{column-gap:2px;padding-inline:clamp(6px,2.5vw,12px)}
   .navbar .logo img{width:clamp(38px,15vw,50px);height:46px}
   .catalog-tools,.process-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Shared card corners */
+:is(.card,.cat-card,.col-card,.custom,.owner,.why-card,.step,.contact-card,.map-box,.enquiry,.prepared,.d-item),
+.process-grid article,
+.modal .box{border-radius:16px}
+
+:is(.card,.custom,.map-box),.p-detail .media{overflow:hidden}
+
+:is(.cat-card,.col-card) img{border-radius:inherit}
+:is(.card-photo,.owner-logo),.about-grid .photo img,.d-item img{border-radius:16px}
+
+.card .media{border-radius:16px 16px 0 0}
+.custom .photo,.p-detail .media{border-radius:16px 0 0 16px}
+.card .media img,.custom .photo img,.p-detail .media img{border-radius:inherit}
+
+@media(max-width:900px){
+  .custom .photo,.p-detail .media{border-radius:16px 16px 0 0}
 }
