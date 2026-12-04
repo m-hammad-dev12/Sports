@@ -125,12 +125,12 @@
       ];
       var CAT_LABEL = {}; CATS.forEach(function(c){ CAT_LABEL[c.key]=c.label; });
       var CATEGORIES = [
-        {key:"cricket", name:"Cricket", img:"assets/products/2a2761155db67266.webp", alt:"Batsman playing a shot during a cricket match", cls:"tall"},
+        {key:"cricket", name:"Cricket", img:"assets/products/c2d6a406872bc38f.webp", alt:"Cricket batsman in full kit playing a shot", cls:"tall"},
         {key:"football", name:"Football", img:"assets/products/d7c892fe73a89642.webp", alt:"Football players celebrating together on the pitch", cls:""},
         {key:"volleyball", name:"Volleyball", img:"assets/products/d6359254e078bfb6.webp", alt:"Volleyball players jumping to block at the net", cls:""},
         {key:"badminton", name:"Badminton", img:"assets/products/0d75b4230a08d87c.webp", alt:"Badminton player mid-lunge returning a shuttlecock", cls:""},
         {key:"sportswear", name:"Sportswear", img:"assets/products/e0ee1db3d7efc400.webp", alt:"Colourful sportswear shirts hanging on a rail", cls:""},
-        {key:"teamwear", name:"Custom Team Kits", img:"assets/products/90e5f87dbde37c20.webp", alt:"Cricket team lined up in matching custom kits", cls:"wide"},
+        {key:"teamwear", name:"Custom Team Kits", img:"assets/products/c1c45bce7d8e5ae8.webp", alt:"Team uniform sets in assorted colours", cls:"wide"},
         {key:"accessories", name:"Sports Accessories", img:"assets/products/5063041657b065a7.webp", alt:"Sports accessories including a cap, socks and gloves", cls:""}
       ];
       var COLLECTIONS = [
@@ -178,6 +178,8 @@
 
       /* ---------------- catalogue ---------------- */
       var activeFilter = "all";
+      var cataloguePageSize = 8, catalogueLimit = cataloguePageSize;
+      var catalogMore = $("#catalogMore");
       var tabsEl = $("#tabs"), gridEl = $("#prodGrid"), countEl = $("#prodCount");
       tabsEl.innerHTML = CATS.map(function(c){
         return '<button type="button" role="tab" aria-selected="'+(c.key==="all")+'" class="tab'+(c.key==="all"?" active":"")+'" data-filter="'+c.key+'">'+c.label+'</button>';
@@ -189,12 +191,21 @@
       }
       function renderGrid(){
         var list = PRODUCTS.filter(function(p){ return activeFilter==="all" || p.cats.indexOf(activeFilter)>-1; });
-        var query=$("#catalogSearch").value.trim().toLowerCase(); list=list.filter(p=>(p.name+" "+p.cap).toLowerCase().includes(query)); var sort=$("#catalogSort").value; if(sort!=="featured")list.sort((a,b)=>sort==="az"?a.name.localeCompare(b.name):b.name.localeCompare(a.name)); countEl.textContent = list.length + (list.length===1 ? " product" : " products");
+        var query = $("#catalogSearch").value.trim().toLowerCase();
+        list = list.filter(p => (p.name + " " + p.cap).toLowerCase().includes(query));
+        var sort = $("#catalogSort").value;
+        if (sort!=="featured") list.sort((a,b) => sort==="az" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
+        var previewing = activeFilter==="all" && !query && sort==="featured";
+        var visible = previewing ? list.slice(0, catalogueLimit) : list;
+        countEl.textContent = visible.length < list.length ?
+          "Showing " + visible.length + " of " + list.length + " products" :
+          list.length + (list.length===1 ? " product" : " products");
+        catalogMore.hidden = visible.length >= list.length;
         if (!list.length){
           gridEl.innerHTML = '<div class="empty"><h3>Nothing here yet</h3><p>No products in this category right now — try another category or send us an enquiry.</p></div>';
           return;
         }
-        gridEl.innerHTML = list.map(function(p, i){
+        gridEl.innerHTML = visible.map(function(p, i){
           return '<article class="card rv in" style="--d:'+(i%4*0.06)+'s">' +
             '<div class="media"><img class="card-image'+(p.referencePhoto ? ' kit-reference-image' : '')+'" src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy" decoding="async" />' +
             '<span class="cat-tag">'+esc(CAT_LABEL[p.cats[0]])+'</span>' +
@@ -208,6 +219,13 @@
             '</div></article>';
         }).join("");
       }
+      catalogMore.addEventListener("click", function(){
+        var firstNew = gridEl.children.length;
+        catalogueLimit += cataloguePageSize;
+        renderGrid();
+        var nextCard = gridEl.children[firstNew];
+        if (nextCard) $(".details", nextCard).focus();
+      });
       function setFilter(key, scroll){
         activeFilter = key;
         $$(".tab", tabsEl).forEach(function(t){ var on = t.dataset.filter===key; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });

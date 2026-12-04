@@ -48,7 +48,7 @@
 <button aria-label="Open shopping bag" class="icon-btn" id="bagToggle"><svg fill="none" height="21" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24" width="21"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8A1.8 1.8 0 0 1 6.2 20.2L5 8z"></path><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"></path></svg><span class="badge" hidden="" id="bagBadge">0</span></button>
 <button aria-label="Open menu" class="icon-btn hamburger" id="menuToggle" type="button" aria-controls="drawerNav" aria-expanded="false"><svg fill="none" height="23" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="23"><path d="M3 6h18M3 12h18M3 18h12"></path></svg></button>
 </div>
-</div><nav aria-label="Main navigation" class="main"><div class="item"><a href="#home">Home</a></div><div class="item"><a href="#categories">Categories</a></div><div class="item"><a href="#collections">Featured</a></div><div class="item"><a href="#shop">Shop All</a></div><div class="item"><a href="#customize">Custom Kits</a></div><div class="item"><a href="#manufacturing">Manufacturing</a></div><div class="item"><a href="#quality">Quality</a></div><div class="item"><a href="#about">About</a></div><div class="item"><a href="#why">Why Us</a></div><div class="item"><a href="#how">How It Works</a></div><div class="item"><a href="#contact">Contact</a></div></nav>
+</div><nav aria-label="Main navigation" class="main"><div class="item"><a href="#home">Home</a></div><div class="item"><a href="#categories">Categories</a></div><div class="item"><a href="#collections">Featured</a></div><div class="item"><a href="#shop">Shop All</a></div><div class="item"><a href="#customize">Custom Kits</a></div><div class="item"><a href="#manufacturing">Manufacturing</a></div><div class="item"><a href="#quality">Quality</a></div><div class="item"><a href="#about">About</a></div><div class="item"><a href="#why">Why Us</a></div><div class="item"><a href="#how">How It Works</a></div><div class="item"><a href="gallery.html">Gallery</a></div><div class="item"><a href="#contact">Contact</a></div></nav>
 <div class="search-panel" id="searchPanel">
 <div class="wrap">
 <div class="search-box">
@@ -67,7 +67,7 @@
 <span class="logo"><img alt="AR Sports Islamabad original logo" height="700" src="assets/ar-logo.webp" width="765"/></span>
 <button aria-label="Close menu" class="icon-btn" data-close-nav=""><svg fill="none" height="22" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24" width="22"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
 </div>
-<nav aria-label="Mobile navigation"><a data-close-nav="" href="#home">Home</a><a data-close-nav="" href="#categories">Categories</a><a data-close-nav="" href="#collections">Featured</a><a data-close-nav="" href="#shop">Shop All</a><a data-close-nav="" href="#customize">Custom Kits</a><a data-close-nav="" href="#manufacturing">Manufacturing</a><a data-close-nav="" href="#quality">Quality</a><a data-close-nav="" href="#about">About</a><a data-close-nav="" href="#why">Why Us</a><a data-close-nav="" href="#how">How It Works</a><a data-close-nav="" href="#contact">Contact</a></nav>
+<nav aria-label="Mobile navigation"><a data-close-nav="" href="#home">Home</a><a data-close-nav="" href="#categories">Categories</a><a data-close-nav="" href="#collections">Featured</a><a data-close-nav="" href="#shop">Shop All</a><a data-close-nav="" href="#customize">Custom Kits</a><a data-close-nav="" href="#manufacturing">Manufacturing</a><a data-close-nav="" href="#quality">Quality</a><a data-close-nav="" href="#about">About</a><a data-close-nav="" href="#why">Why Us</a><a data-close-nav="" href="#how">How It Works</a><a href="gallery.html">Gallery</a><a data-close-nav="" href="#contact">Contact</a></nav>
 <details class="mobile-sports">
 <summary>Shop by sport</summary>
 <div class="mobile-sport-links"><button data-nav-filter="sportswear" type="button">Sportswear</button><button data-nav-filter="teamwear" type="button">Teamwear</button><button data-nav-filter="cricket" type="button">Cricket</button><button data-nav-filter="football" type="button">Football</button><button data-nav-filter="volleyball" type="button">Volleyball</button><button data-nav-filter="badminton" type="button">Badminton</button><button data-nav-filter="accessories" type="button">Accessories</button></div>
@@ -112,7 +112,14 @@
 <p>Seven departments, one standard — kit and equipment picked for players across Islamabad and Rawalpindi.</p>
 </div>
 </div>
-<div class="cat-grid" id="catGrid"></div>
+<div class="showcase-carousel" data-carousel aria-label="Browse categories" role="region">
+<button class="carousel-arrow" type="button" data-prev aria-label="Previous categories" aria-controls="catGrid">&#8249;</button>
+<div class="carousel-track" id="catGrid"></div>
+<button class="carousel-arrow" type="button" data-next aria-label="Next categories" aria-controls="catGrid">&#8250;</button>
+<button class="carousel-play" type="button" data-autoplay aria-label="Pause automatic categories scrolling" data-label="categories">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path class="play-icon" d="M8 5v14l11-7z"/><path class="pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+</button>
+</div>
 </div>
 </section>
 <!-- ======================= COLLECTIONS ======================= -->
@@ -124,7 +131,14 @@
 <p>Choose a garment type, then supply your own print artwork. Images are references only.</p>
 </div>
 </div>
-<div class="col-grid" id="colGrid"></div>
+<div class="showcase-carousel" data-carousel aria-label="Browse collections" role="region">
+<button class="carousel-arrow" type="button" data-prev aria-label="Previous collections" aria-controls="colGrid">&#8249;</button>
+<div class="carousel-track" id="colGrid"></div>
+<button class="carousel-arrow" type="button" data-next aria-label="Next collections" aria-controls="colGrid">&#8250;</button>
+<button class="carousel-play" type="button" data-autoplay aria-label="Pause automatic collections scrolling" data-label="collections">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path class="play-icon" d="M8 5v14l11-7z"/><path class="pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+</button>
+</div>
 </div>
 </section>
 <!-- ======================= CATALOGUE ======================= -->
@@ -141,6 +155,7 @@
 <span class="count" id="prodCount"></span>
 <div class="catalog-tools"><input aria-label="Search catalogue" id="catalogSearch" placeholder="Search products" type="search"/><select aria-label="Sort products" id="catalogSort"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div></div>
 <div class="grid" id="prodGrid"></div>
+<div class="catalog-more"><button class="btn outline" id="catalogMore" type="button" aria-controls="prodGrid" hidden>Show More Products</button></div>
 </div>
 </section>
 <!-- ======================= CUSTOMIZE ======================= -->
@@ -272,25 +287,21 @@
 </div>
 <div class="why-grid">
 <div class="why-card rv">
-<img class="card-image card-photo" src="assets/products/90e5f87dbde37c20.webp" alt="" loading="lazy" decoding="async"/>
 <div class="ic"><svg fill="none" height="26" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M8.5 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5.5-3a3.5 3.5 0 0 1-7 0z"></path></svg></div>
 <h3>Custom Teamwear</h3>
 <p>Kits made around your team — your colours, crest, names and numbers, printed your way.</p>
 </div>
 <div class="why-card rv" style="--d:.08s">
-<img class="card-image card-photo" src="assets/products/ff6bd0877d97972a.webp" alt="" loading="lazy" decoding="async"/>
 <div class="ic"><svg fill="none" height="26" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M12 3l2.5 5.6L20.5 9l-4.3 4 1.1 6L12 16l-5.3 3 1.1-6L3.5 9l6-.4L12 3z"></path></svg></div>
 <h3>Quality Products</h3>
 <p>Sportswear and equipment chosen to perform on the field and last beyond a single season.</p>
 </div>
 <div class="why-card rv" style="--d:.16s">
-<img class="card-image card-photo" src="assets/products/d6359254e078bfb6.webp" alt="" loading="lazy" decoding="async"/>
 <div class="ic"><svg fill="none" height="26" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="26"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></div>
 <h3>Multiple Sports</h3>
 <p>Cricket, football, volleyball, badminton and training wear — one shop for the whole club.</p>
 </div>
 <div class="why-card rv" style="--d:.24s">
-<img class="card-image card-photo" src="assets/products/832d20859ed3e077.webp" alt="" loading="lazy" decoding="async"/>
 <div class="ic"><svg fill="none" height="26" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M21 12a9 9 0 1 1-4.4-7.7L21 4l-.7 4.2c.5 1.2.7 2.5.7 3.8z"></path><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01" stroke-linecap="round" stroke-width="3"></path></svg></div>
 <h3>Personal Support</h3>
 <p>Talk directly with the team on WhatsApp — real advice on sizes, designs and orders.</p>
@@ -308,11 +319,22 @@
 </div>
 </div>
 <div class="steps">
-<div class="step rv"><img class="card-image card-photo" src="assets/products/7defe3bc80d2741b.webp" alt="" loading="lazy" decoding="async"/><div class="num">01</div><h3>Explore Products</h3><p>Browse the catalogue by sport and find the kit or equipment you need.</p></div>
-<div class="step rv" style="--d:.08s"><img class="card-image card-photo" src="assets/products/a16680cbc5ee08a0.webp" alt="" loading="lazy" decoding="async"/><div class="num">02</div><h3>Supply Your Own Artwork</h3><p>Pick a product — or design a full custom kit with your team's identity.</p></div>
-<div class="step rv" style="--d:.16s"><img class="card-image card-photo" src="assets/products/e0ee1db3d7efc400.webp" alt="" loading="lazy" decoding="async"/><div class="num">03</div><h3>Send Your Enquiry</h3><p>Send your bag or design request as a WhatsApp enquiry in one tap.</p></div>
-<div class="step rv" style="--d:.24s"><img class="card-image card-photo" src="assets/products/c1c45bce7d8e5ae8.webp" alt="" loading="lazy" decoding="async"/><div class="num">04</div><h3>Confirm &amp; Order</h3><p>Confirm price, sizes and details with the team, then place your order.</p></div>
+<div class="step rv"><div class="num">01</div><h3>Explore Products</h3><p>Browse the catalogue by sport and find the kit or equipment you need.</p></div>
+<div class="step rv" style="--d:.08s"><div class="num">02</div><h3>Supply Your Own Artwork</h3><p>Pick a product — or design a full custom kit with your team's identity.</p></div>
+<div class="step rv" style="--d:.16s"><div class="num">03</div><h3>Send Your Enquiry</h3><p>Send your bag or design request as a WhatsApp enquiry in one tap.</p></div>
+<div class="step rv" style="--d:.24s"><div class="num">04</div><h3>Confirm &amp; Order</h3><p>Confirm price, sizes and details with the team, then place your order.</p></div>
 </div>
+</div>
+</section>
+<section class="section grey" id="gallery-preview" aria-labelledby="gallery-preview-title">
+<div class="wrap">
+<div class="sec-head"><h2 id="gallery-preview-title">Photo <span class="accent">Gallery</span></h2></div>
+<div class="gallery-preview-grid">
+<div class="gallery-tile"><img src="assets/products/413baf9f5c04fc64.webp" alt="A rail of colourful custom sports jerseys" loading="lazy" decoding="async" width="400" height="300"></div>
+<div class="gallery-tile"><img src="assets/products/a16680cbc5ee08a0.webp" alt="Front and back of a red sublimation jersey" loading="lazy" decoding="async" width="400" height="300"></div>
+<div class="gallery-tile"><img src="assets/products/e6e6ce27f332c7d3.webp" alt="Students in matching sports shirts on a running track" loading="lazy" decoding="async" width="400" height="300"></div>
+</div>
+<div class="gallery-cta"><a class="btn outline" href="gallery.html">View Full Gallery</a></div>
 </div>
 </section>
 <!-- ======================= CONTACT ======================= -->
@@ -326,7 +348,6 @@
 </div>
 <div class="contact-grid">
 <div class="contact-card rv">
-<img class="card-image card-photo" src="assets/products/743acf81e46031ed.webp" alt="" loading="lazy" decoding="async"/>
 <h3>AR Sports Islamabad</h3>
 <div class="contact-line">
 <svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
@@ -420,6 +441,7 @@
 <h4>Customer Support</h4>
 <ul>
 <li><a href="#contact">Contact Us</a></li>
+<li><a href="gallery.html">Gallery</a></li>
 <li><a href="#customize">Custom Orders</a></li>
 <li><a href="#how">How It Works</a></li>
 <li><a href="#about">About AR Sports</a></li>
@@ -501,5 +523,5 @@
 </div>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
-<script defer="True" src="config.js"></script><script defer="True" src="app.js"></script><script defer="True" src="enhance.js"></script></body>
+<script defer="True" src="config.js"></script><script defer="True" src="app.js"></script><script defer="True" src="enhance.js"></script><script defer src="carousel.js"></script></body>
 </html>
